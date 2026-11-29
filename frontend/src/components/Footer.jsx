@@ -33,12 +33,7 @@ const QUICK_LINKS = [
   { label: 'FAQs', to: '/international-admissions#faqs' },
   { label: 'Campus Map', to: '/contact#campus-map' },
   { label: 'Feedback', to: '/contact#feedback' },
-  { label: 'Students Council', to: '/life' },
-  { label: 'IITDh Student Portal', to: '/students' },
-  { label: 'IITDh Faculty Portal', to: '/faculty-portal' },
-  { label: 'Faculty Research Profiles', href: 'https://sites.google.com/iitdh.ac.in/faculty-profiles/home' },
-  { label: 'Guesthouse', to: '/visits#visitor-info' },
-  { label: 'Gallery', to: '/gallery' },
+  { label: 'IITDh Portal', to: '/students' },
 ]
 
 const linkClass = 'text-white/70 hover:text-white transition-colors'
@@ -86,7 +81,7 @@ export default function Footer() {
           <nav aria-label="Main sections" className={SHOW_QUICK_LINKS ? 'lg:col-span-2' : 'lg:col-span-3'}>
             <h4 className="text-sm font-semibold text-saffron mb-4">Explore</h4>
             <ul className="space-y-2.5 text-sm">
-              {SubNavigationData.map((item) => (
+              {QUICK_LINKS.map((item) => (
                 <li key={item.to}><Link to={item.to} className={linkClass}>{item.label}</Link></li>
               ))}
             </ul>
