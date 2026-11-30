@@ -448,9 +448,7 @@ export default function Partners() {
                   <div aria-hidden="true" className="hidden grid-cols-12 gap-6 border-b border-mist bg-porcelain px-6 py-3 text-xs font-semibold text-quiet lg:grid">
                     <span className="col-span-3">University</span>
                     <span className="col-span-2">Country</span>
-                    <span className="col-span-2">Agreement</span>
                     <span className="col-span-3">Scope</span>
-                    <span className="col-span-2">Faculty champion</span>
                   </div>
                   <ul className="divide-y divide-mist">
                     {displayedUniversities.map((uni) => {
@@ -502,26 +500,6 @@ export default function Partners() {
                             <span>{uni.country}</span>
                           </div>
 
-                          {/* Agreement */}
-                          <div className="text-sm lg:col-span-2">
-                            {activeMou ? (
-                              <>
-                                <StatusBadge status="ACTIVE" label="Active MOU" />
-                                {activeMou.expiryDate && (
-                                  <p className="mt-1 text-quiet nums-tabular">Valid to {new Date(activeMou.expiryDate).getFullYear()}</p>
-                                )}
-                              </>
-                            ) : latestMou ? (
-                              <>
-                                <StatusBadge status={latestMou.status} label={`MOU (${latestMou.status || 'Pending'})`} />
-                                {latestMou.expiryDate && (
-                                  <p className="mt-1 text-quiet nums-tabular">Valid to {new Date(latestMou.expiryDate).getFullYear()}</p>
-                                )}
-                              </>
-                            ) : (
-                              <span className="text-quiet">Academic Partnership</span>
-                            )}
-                          </div>
 
                           {/* Scope of that same MOU */}
                           <div className="text-sm lg:col-span-3">
@@ -535,25 +513,6 @@ export default function Partners() {
                             )}
                           </div>
 
-                          {/* Champion Faculty if available */}
-                          <div className="text-sm lg:col-span-2">
-                            {uni.championName ? (
-                              <>
-                                <p className="text-plum-deep">
-                                  <span className="lg:hidden text-quiet">IITDh Champion: </span>
-                                  {uni.championName}
-                                </p>
-                                {uni.championDesignation && <p className="text-quiet">{uni.championDesignation}</p>}
-                                {uni.championEmail && (
-                                  <a href={`mailto:${uni.championEmail}`} className="break-all text-plum hover:underline underline-offset-4">
-                                    {uni.championEmail}
-                                  </a>
-                                )}
-                              </>
-                            ) : (
-                              <span className="hidden text-quiet lg:inline">–</span>
-                            )}
-                          </div>
                         </li>
                       )
                     })}
