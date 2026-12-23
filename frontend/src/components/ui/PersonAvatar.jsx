@@ -2,20 +2,28 @@ import { useEffect, useState } from 'react'
 import apiClient from '../../api/client'
 import { resolveMediaUrl } from '../../utils/media'
 
-// Photos for the office directory are managed in the admin "Contacts" screen
-// and matched to the people listed on the site by e-mail address. Several
-// contacts can share one mailbox (e.g. the office inbox), so an e-mail alone is
-// not enough: when it is shared, the person's name must also match, otherwise
-// we show the initial rather than somebody else's face. One request is shared
-// by every avatar on the page.
+// Photos for the office directory are managed in the admin "Contacts" screen.
+// People are matched by NAME (titles and middle names ignored), because emails
+// in the admin data can be shared or mistyped and would show the wrong face.
+// A contact with no name (e.g. the Inbound/Outbound desks) falls back to email.
+// One request is shared by every avatar on the page.
 let photoMapPromise = null
 
 const normEmail = (v) => (v || '').trim().toLowerCase()
-const normName = (v) =>
+const nameTokens = (v) =>
   (v || '')
     .toLowerCase()
-    .replace(/\b(prof|dr|mr|ms|mrs)\b\.?/g, '')
-    .replace(/[^a-z]/g, '')
+    .split(/[^a-z]+/)
+    .filter((t) => t && !['prof', 'dr', 'mr', 'ms', 'mrs'].includes(t))
+
+// Every word of the shorter name appears in the longer one.
+function sameName(a, b) {
+  const ta = nameTokens(a)
+  const tb = nameTokens(b)
+  if (ta.length === 0 || tb.length === 0) return false
+  const [short, long] = ta.length <= tb.length ? [ta, tb] : [tb, ta]
+  return short.every((t) => long.includes(t))
+}
 
 function loadContactPhotos() {
   if (!photoMapPromise) {
@@ -23,32 +31,28 @@ function loadContactPhotos() {
       .get('/contacts', { params: { isActive: true } })
       .then((res) => {
         const data = res.data?.data
-        const rows = Array.isArray(data) ? data : data?.contacts || []
-        const map = {}
-        for (const row of rows) {
-          const key = normEmail(row.email)
-          if (key) (map[key] ||= []).push(row)
-        }
-        return map
+        return Array.isArray(data) ? data : data?.contacts || []
       })
       .catch((err) => {
         console.error('Failed to load contact photos', err)
         photoMapPromise = null
-        return {}
+        return []
       })
   }
   return photoMapPromise
 }
 
-function pickPhoto(map, email, name) {
-  const rows = map[normEmail(email)] || []
-  if (rows.length === 0) return null
-  const wanted = normName(name)
-  const byName = wanted && rows.find((r) => normName(r.name) === wanted || normName(r.title) === wanted)
-  if (byName) return byName.photoUrl || null
-  // Unambiguous mailbox: the only contact using it is this person.
-  if (rows.length === 1) return rows[0].photoUrl || null
-  return null
+function pickPhoto(rows, email, name) {
+  if (name) {
+    const named = rows.filter((r) => r.name && sameName(r.name, name))
+    if (named.length > 0) {
+      const best = named.find((r) => r.photoUrl && normEmail(r.email) === normEmail(email))
+        || named.find((r) => r.photoUrl)
+      return best?.photoUrl || null
+    }
+  }
+  const nameless = rows.find((r) => !r.name && r.photoUrl && normEmail(r.email) === normEmail(email))
+  return nameless?.photoUrl || null
 }
 
 export function useContactPhoto(email, name) {
@@ -56,8 +60,8 @@ export function useContactPhoto(email, name) {
   useEffect(() => {
     let alive = true
     if (!email) return undefined
-    loadContactPhotos().then((map) => {
-      if (alive) setUrl(pickPhoto(map, email, name))
+    loadContactPhotos().then((rows) => {
+      if (alive) setUrl(pickPhoto(rows, email, name))
     })
     return () => { alive = false }
   }, [email, name])
