@@ -38,6 +38,16 @@ const SIGNATURES: Readonly<Record<string, readonly (readonly Pattern[])[]>> = {
   // "%PDF"
   "application/pdf": [[{ offset: 0, bytes: [0x25, 0x50, 0x44, 0x46] }]],
 
+  // Legacy .ppt is an OLE2 compound file
+  "application/vnd.ms-powerpoint": [
+    [{ offset: 0, bytes: [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1] }],
+  ],
+
+  // .pptx is a ZIP archive ("PK\x03\x04")
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation": [
+    [{ offset: 0, bytes: [0x50, 0x4b, 0x03, 0x04] }],
+  ],
+
   // SOI marker, shared by JFIF and EXIF JPEGs
   "image/jpeg": [[{ offset: 0, bytes: [0xff, 0xd8, 0xff] }]],
 

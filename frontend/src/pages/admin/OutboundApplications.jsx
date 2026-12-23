@@ -6,6 +6,7 @@ import { Label } from '../../components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../components/ui/table';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '../../components/ui/dialog';
 import { RiDownloadCloud2Line, RiFilter3Line } from '@remixicon/react';
+import { formatDate } from '../../utils/formatDate';
 
 export default function OutboundApplications() {
   const [data, setData] = useState([]);
@@ -274,7 +275,7 @@ export default function OutboundApplications() {
                 <div><span className="font-semibold text-gray-700">Program:</span> {selectedApp.programType?.replace('_', ' ')}</div>
                 <div><span className="font-semibold text-gray-700">Partner Univ:</span> {selectedApp.partner?.name} ({selectedApp.partner?.country})</div>
                 <div><span className="font-semibold text-gray-700">Intended Term:</span> {selectedApp.intendedSemester}</div>
-                <div><span className="font-semibold text-gray-700">Submitted On:</span> {selectedApp.submittedAt ? new Date(selectedApp.submittedAt).toLocaleDateString() : '—'}</div>
+                <div><span className="font-semibold text-gray-700">Submitted On:</span> {formatDate(selectedApp.submittedAt)}</div>
               </div>
 
               {/* 5.22: Statement of purpose text */}

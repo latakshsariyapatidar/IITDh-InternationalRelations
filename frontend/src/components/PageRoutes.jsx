@@ -34,7 +34,6 @@ import Programs from '../pages/admin/Programs'
 import FAQs from '../pages/admin/FAQs'
 import Contacts from '../pages/admin/Contacts'
 import Team from '../pages/admin/Team'
-import Testimonials from '../pages/admin/Testimonials'
 import GalleryCRUD from '../pages/admin/GalleryCRUD'
 import AdminDownloads from '../pages/admin/Downloads'
 import AdminPartners from '../pages/admin/Partners'
@@ -336,7 +335,6 @@ export default function PageRoutes() {
             <Route path="programs" element={<Programs />} />
             <Route path="reports" element={<Reports />} />
             <Route path="team" element={<Team />} />
-            <Route path="testimonials" element={<Testimonials />} />
             <Route path="visitors" element={<AdminVisitors />} />
             <Route path="notifications" element={<Notifications />} />
           </Route>

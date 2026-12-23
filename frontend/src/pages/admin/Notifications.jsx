@@ -5,6 +5,7 @@ import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
 import { Label } from '../../components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../components/ui/table';
+import { formatDate } from '../../utils/formatDate';
 
 const TYPE_CONFIG = {
   NEW_INBOUND_APPLICATION: { label: 'New Degree Application', defaultPath: '/admin/applications' },
@@ -238,7 +239,7 @@ export default function Notifications() {
                     <TableCell className="text-xs whitespace-nowrap">
                       {item.dueDate ? (
                         <span className="font-mono text-gray-700">
-                          {new Date(item.dueDate).toLocaleDateString()}
+                          {formatDate(item.dueDate)}
                         </span>
                       ) : (
                         <span className="text-gray-400">—</span>
@@ -246,7 +247,7 @@ export default function Notifications() {
                     </TableCell>
 
                     <TableCell className="text-xs text-gray-600 whitespace-nowrap">
-                      {new Date(item.createdAt).toLocaleDateString()}
+                      {formatDate(item.createdAt)}
                     </TableCell>
 
                     <TableCell className="whitespace-nowrap">

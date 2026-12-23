@@ -446,9 +446,9 @@ export default function Partners() {
                 <div className="overflow-hidden rounded-2xl border border-mist bg-white">
                   {/* Column headings (desktop) */}
                   <div aria-hidden="true" className="hidden grid-cols-12 gap-6 border-b border-mist bg-porcelain px-6 py-3 text-xs font-semibold text-quiet lg:grid">
-                    <span className="col-span-3">University</span>
-                    <span className="col-span-2">Country</span>
-                    <span className="col-span-3">Scope</span>
+                    <span className="col-span-5">University</span>
+                    <span className="col-span-3">Country</span>
+                    <span className="col-span-4">Scope</span>
                   </div>
                   <ul className="divide-y divide-mist">
                     {displayedUniversities.map((uni) => {
@@ -461,7 +461,7 @@ export default function Partners() {
                       return (
                         <li key={uni.id || uni.name} className="grid gap-4 px-6 py-5 lg:grid-cols-12 lg:items-center lg:gap-6">
                           {/* Name, focus and links */}
-                          <div className="flex items-start gap-4 lg:col-span-3">
+                          <div className="flex items-start gap-4 lg:col-span-5">
                             <PartnerLogo name={uni.name} logoUrl={uni.logoUrl} />
                             <div className="min-w-0">
                               <h3 className="text-lg font-medium leading-snug text-plum-deep">{uni.name}</h3>
@@ -495,14 +495,14 @@ export default function Partners() {
                           </div>
 
                           {/* Country */}
-                          <div className="flex items-center gap-2 text-[0.95rem] text-body lg:col-span-2">
+                          <div className="flex items-center gap-2 text-[0.95rem] text-body lg:col-span-3">
                             <FlagIcon country={uni.country} code={countryCode} />
                             <span>{uni.country}</span>
                           </div>
 
 
                           {/* Scope of that same MOU */}
-                          <div className="text-sm lg:col-span-3">
+                          <div className="text-sm lg:col-span-4">
                             {scope ? (
                               <p className="text-body">
                                 <span className="lg:hidden text-quiet">Scope: </span>

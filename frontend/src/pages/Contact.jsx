@@ -1,6 +1,7 @@
 import HeroSection from '../components/HeroSection'
 import SectionHeader from '../components/ui/SectionHeader'
 import { RiMailLine, RiExternalLinkLine } from '@remixicon/react'
+import PersonAvatar from '../components/ui/PersonAvatar'
 import { CAMPUS_ADDRESS, IRO_CONTACTS } from '../data/iroContent'
 
 const OFFICE_DETAILS = [
@@ -27,9 +28,7 @@ export default function Contact() {
             <ul className="grid gap-6 md:grid-cols-2">
               {IRO_CONTACTS.map((contact) => (
                 <li key={contact.email} className="flex min-w-0 gap-5 rounded-2xl border border-mist bg-white p-6">
-                    <div aria-hidden="true" className="flex h-24 w-20 shrink-0 items-end justify-center overflow-hidden rounded-t-full bg-plum-tint pb-3 font-heading! text-3xl text-plum">
-                      {(contact.name || contact.title || '?').replace(/^(Dr|Prof|Mr|Ms|Mrs)\.?\s+/i, '').charAt(0)}
-                    </div>
+                    <PersonAvatar name={contact.name || contact.title} email={contact.email} />
                   <div className="min-w-0">
                     {contact.name && (
                       <h3 className="text-xl font-medium leading-snug text-plum-deep">{contact.name}</h3>

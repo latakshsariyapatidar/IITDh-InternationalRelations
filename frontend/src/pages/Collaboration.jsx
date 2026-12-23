@@ -3,6 +3,7 @@ import SectionHeader from '../components/ui/SectionHeader'
 import CTAButton from '../components/ui/CTAButton'
 import DetailRows from '../components/ui/DetailRows'
 import ProgramTabs from '../components/ui/ProgramTabs'
+import OpportunitiesBoard from '../components/OpportunitiesBoard'
 
 // ── Inbound exchange programmes (International Collaboration & Mobility) ──
 
@@ -419,7 +420,8 @@ export default function Collaboration() {
       </section>
 
 
-      {/* Faculty Funding */}
+      {/* Scholarships, fellowships, exchanges and grants (managed in admin → Opportunities) */}
+      <OpportunitiesBoard />
 
     </div>
   )

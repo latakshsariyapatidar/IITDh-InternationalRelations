@@ -957,7 +957,7 @@ export default function Admission() {
         </div>
       </section>
 
-      {/* <section id="faqs" className="py-20 md:py-24">
+      <section id="faqs" className="scroll-mt-16 py-20 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-4">
             <SectionHeader
@@ -966,10 +966,14 @@ export default function Admission() {
             />
           </div>
           <div className="lg:col-span-8">
-            <FAQAccordion items={faqs} />
+            {faqs.length > 0 ? (
+              <FAQAccordion items={faqs} />
+            ) : (
+              <p className="text-quiet">No FAQs are published yet. Please contact the office with any questions.</p>
+            )}
           </div>
         </div>
-      </section> */}
+      </section>
     </div>
   );
 }

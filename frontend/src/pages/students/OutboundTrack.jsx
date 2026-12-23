@@ -5,6 +5,7 @@ import { useStudentAuth } from '../../contexts/StudentAuthContext';
 import { Button } from '../../components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../components/ui/table';
 import { RiAlertLine, RiRefreshLine } from '@remixicon/react';
+import { formatDate } from '../../utils/formatDate';
 
 export default function OutboundTrack() {
   const { logout } = useStudentAuth();
@@ -151,7 +152,7 @@ export default function OutboundTrack() {
                       <p>Year: {app.currentYear || '—'}</p>
                     </TableCell>
                     <TableCell className="text-xs text-gray-600">
-                      {app.submittedAt ? new Date(app.submittedAt).toLocaleDateString() : '—'}
+                      {formatDate(app.submittedAt)}
                     </TableCell>
                     <TableCell>
                       <span className={`px-2.5 py-1 rounded-full text-xs font-semibold inline-block mb-1 ${getStatusColor(app.status)}`}>

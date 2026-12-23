@@ -83,7 +83,7 @@ export default function Downloads() {
     items: groupedDownloads[category].map((item) => ({
       name: item.title,
       desc: item.description,
-      size: item.fileType ? `${item.fileType.toUpperCase()}` : 'PDF',
+      size: (item.fileUrl?.split('?')[0].match(/\.([a-z0-9]+)$/i)?.[1] || item.fileType || 'PDF').toUpperCase(),
       fileUrl: item.fileUrl,
     })),
   }))

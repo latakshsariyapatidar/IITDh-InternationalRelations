@@ -18,6 +18,12 @@ const CATEGORIES = [
   { value: 'OTHER', label: 'Other' },
 ];
 
+// Label shown for a stored file, taken from its extension (PDF, PPT, PPTX).
+const fileTypeFromUrl = (url = '') => {
+  const ext = (url.split('?')[0].match(/\.([a-z0-9]+)$/i) || [])[1]
+  return ext ? ext.toUpperCase() : 'PDF'
+}
+
 export default function Downloads() {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -97,7 +103,7 @@ export default function Downloads() {
       title: item.title || '',
       description: item.description || '',
       fileUrl: item.fileUrl || '',
-      fileType: 'PDF',
+      fileType: fileTypeFromUrl(item.fileUrl),
       category: item.category || 'ADMISSION_FORM',
       isPublic: item.isPublic !== false ? 'true' : 'false',
     });
@@ -143,7 +149,7 @@ export default function Downloads() {
         title: formData.title.trim(),
         description: optionalText(formData.description, Boolean(currentId)),
         fileUrl: formData.fileUrl,
-        fileType: 'PDF',
+        fileType: fileTypeFromUrl(formData.fileUrl),
         category: formData.category,
         isPublic: formData.isPublic === 'true',
       };
@@ -181,7 +187,7 @@ export default function Downloads() {
     return (
       <AdminFormLayout
         title={currentId ? 'Edit File Details' : 'Upload New File'}
-        subtitle="Manage the details of this downloadable PDF resource."
+        subtitle="Manage the details of this downloadable resource."
         stepName="File Info"
         onCancel={handleCancel}
         onSave={handleSave}
@@ -227,25 +233,25 @@ export default function Downloads() {
           {/* 5.36 PDF uploads only */}
           <div className="space-y-2">
             <Label className="text-gray-700 font-semibold">File Type</Label>
-            <Input value="PDF Document (.pdf)" disabled className="bg-gray-50 border-gray-300 text-gray-500" />
+            <Input value={formData.fileUrl ? fileTypeFromUrl(formData.fileUrl) : 'Detected from the uploaded file (PDF or PPT)'} disabled className="bg-gray-50 border-gray-300 text-gray-500" />
           </div>
 
           <div className="space-y-2 md:col-span-2">
-            <Label className="text-gray-700 font-semibold">PDF File Upload <span className="text-red-500">*</span></Label>
+            <Label className="text-gray-700 font-semibold">File Upload (PDF or PowerPoint) <span className="text-red-500">*</span></Label>
             <div className="flex items-center gap-4">
               <Input 
                 type="file" 
-                accept="application/pdf" 
+                accept="application/pdf,.ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" 
                 className="border-gray-300 focus-visible:ring-brand-purple cursor-pointer flex-1" 
                 onChange={e => handleFileUpload(e.target.files[0])} 
               />
               {formData.fileUrl && (
                 <span className="text-xs text-brand-purple font-semibold bg-purple-50 border border-purple-200 px-3 py-2 rounded-lg truncate max-w-xs">
-                  ✓ PDF attached
+                  ✓ File attached
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-gray-400">Accepts PDF documents up to 50 MB.</p>
+            <p className="text-[11px] text-gray-400">Accepts PDF and PowerPoint (.ppt, .pptx) files up to 50 MB.</p>
           </div>
 
           <div className="space-y-2">
@@ -326,7 +332,7 @@ export default function Downloads() {
                       {CATEGORIES.find(c => c.value === item.category)?.label || item.category}
                     </span>
                   </TableCell>
-                  <TableCell className="text-xs text-gray-500 font-mono">PDF</TableCell>
+                  <TableCell className="text-xs text-gray-500 font-mono">{item.fileType || fileTypeFromUrl(item.fileUrl)}</TableCell>
                   <TableCell>
                     {item.isPublic ? (
                       <span className="text-green-700 bg-green-50 px-2 py-0.5 rounded-full text-xs font-semibold border border-green-200">Public</span>

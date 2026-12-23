@@ -4,6 +4,7 @@ import apiClient from '../../api/client';
 import { useStudentAuth } from '../../contexts/StudentAuthContext';
 import { Button } from '../../components/ui/button';
 import { resolveMediaUrl } from '../../utils/media';
+import { formatDate } from '../../utils/formatDate';
 import {
   Mail,
   ExternalLink,
@@ -336,7 +337,7 @@ export default function FacultyPortal() {
                         {opp.applicationDeadline || opp.deadline ? (
                           <span className="flex items-center gap-1 text-amber-800 bg-amber-50 px-2 py-0.5 rounded">
                             <Calendar size={13} />
-                            Deadline: {new Date(opp.applicationDeadline || opp.deadline).toLocaleDateString()}
+                            Deadline: {formatDate(opp.applicationDeadline || opp.deadline)}
                           </span>
                         ) : (
                           <span className="text-gray-400">Open Call</span>

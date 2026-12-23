@@ -9,6 +9,9 @@
 
 const MIME_EXTENSIONS: Readonly<Record<string, string>> = {
   "application/pdf": ".pdf",
+  "application/vnd.ms-powerpoint": ".ppt",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation":
+    ".pptx",
   "image/jpeg": ".jpg",
   "image/png": ".png",
   "image/webp": ".webp",

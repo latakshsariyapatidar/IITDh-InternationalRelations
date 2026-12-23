@@ -47,7 +47,6 @@ const ROUTE_TITLES = {
   '/admin/programs': `Academic Programs | Admin IRO`,
   '/admin/reports': `Analytics & Reports | Admin IRO`,
   '/admin/team': `Team Management | Admin IRO`,
-  '/admin/testimonials': `Testimonials | Admin IRO`,
   '/admin/visitors': `Visitors Log | Admin IRO`,
   '/admin/notifications': `Notifications | Admin IRO`,
 };

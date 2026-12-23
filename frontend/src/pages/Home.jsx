@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { resolveMediaUrl } from "../utils/media";
 import ArchFrame from "../components/ui/ArchFrame";
 import ScrollDownArrow from "../components/ui/ScrollDownArrow";
-import { RiArrowRightUpLine, RiMapPinLine, RiDoubleQuotesL } from "@remixicon/react";
+import { RiArrowRightUpLine, RiMapPinLine } from "@remixicon/react";
 
 // Where a visitor most likely wants to go first, by who they are.
 const ROUTES = [
@@ -50,7 +50,6 @@ export default function Home() {
   const [events, setEvents] = useState([]);
   // True when nothing is upcoming and the section falls back to past events.
   const [showingRecentEvents, setShowingRecentEvents] = useState(false);
-  const [testimonials, setTestimonials] = useState([]);
   const { getContent } = useSiteContent();
 
   const renderRichText = (text, className = "") => {
@@ -116,17 +115,8 @@ export default function Home() {
       }
     };
 
-    const fetchTestimonials = async () => {
-      try {
-        const testRes = await apiClient.get('/testimonials?isActive=true&limit=6');
-        setTestimonials(testRes.data?.data?.testimonials || []);
-      } catch (error) {
-        console.error('Failed to load home testimonials', error);
-      }
-    };
 
     fetchEvents();
-    fetchTestimonials();
 
     return () => clearInterval(intervalId);
   }, [slideshowImages.length]);
@@ -295,50 +285,6 @@ export default function Home() {
           )}
         </div>
       </section>
-
-      {/* ── Testimonials ───────────────────────────────────────────────────── */}
-      {testimonials.length > 0 && (
-        <section className="bg-plum-deep text-white py-20 md:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl md:text-[2.5rem] leading-[1.1] font-medium tracking-[-0.01em]">
-              What our global community says
-            </h2>
-
-            <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-              {testimonials.map((item) => (
-                <figure key={item.id} className="flex flex-col border-t border-white/15 pt-6">
-                  <RiDoubleQuotesL size={28} aria-hidden="true" className="text-saffron" />
-                  <blockquote className="mt-4 flex-1 font-heading! text-lg leading-relaxed text-white/90">
-                    {item.text}
-                  </blockquote>
-                  <figcaption className="mt-8 flex items-center gap-4">
-                    {item.photoUrl ? (
-                      <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full">
-                        <img
-                          src={resolveMediaUrl(item.photoUrl)}
-                          alt={item.name}
-                          className="h-full w-full object-cover"
-                          onError={(e) => { e.target.style.display = 'none'; }}
-                        />
-                      </div>
-                    ) : (
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-saffron text-lg font-bold text-plum-deep">
-                        {item.name.charAt(0)}
-                      </div>
-                    )}
-                    <div>
-                      <p className="font-semibold text-white">{item.name}</p>
-                      <p className="text-sm text-white/60">
-                        {[item.program, item.country].filter(Boolean).join(', ')}
-                      </p>
-                    </div>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* ── IITDH Video ────────────────────────────────────────────────────── */}
       <section className="bg-white border-t border-mist py-20 md:py-24">

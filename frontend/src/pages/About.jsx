@@ -1,6 +1,7 @@
 import HeroSection from '../components/HeroSection'
 import SectionHeader from '../components/ui/SectionHeader'
 import ArchFrame from '../components/ui/ArchFrame'
+import PersonAvatar from '../components/ui/PersonAvatar'
 import { useState, useEffect } from 'react'
 import DOMPurify from 'dompurify'
 import { fetchAllPages } from '../api/fetchAllPages'
@@ -137,9 +138,12 @@ export default function About() {
               <SectionHeader title={title} />
               <ol className="divide-y divide-mist border-y border-mist">
                 {members.map(member => (
-                  <li key={member.email} className="grid min-w-0 gap-2 py-5 lg:grid-cols-2 lg:gap-8">
-                    <p className="text-body"><strong className="font-semibold text-plum-deep">{member.name}</strong> – {member.title}</p>
-                    <a href={`mailto:${member.email}`} className="min-w-0 break-words text-plum underline decoration-saffron/60 underline-offset-4 hover:decoration-plum">{member.email}</a>
+                  <li key={member.email} className="flex min-w-0 items-center gap-5 py-5">
+                    <PersonAvatar name={member.name} email={member.email} className="h-20 w-16" textClassName="text-2xl" />
+                    <div className="grid min-w-0 flex-1 gap-2 lg:grid-cols-2 lg:items-center lg:gap-8">
+                      <p className="text-body"><strong className="font-semibold text-plum-deep">{member.name}</strong> – {member.title}</p>
+                      <a href={`mailto:${member.email}`} className="min-w-0 break-words text-plum underline decoration-saffron/60 underline-offset-4 hover:decoration-plum">{member.email}</a>
+                    </div>
                   </li>
                 ))}
               </ol>

@@ -5,6 +5,7 @@ import { Input } from '../../components/ui/input';
 import { Label } from '../../components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../components/ui/table';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '../../components/ui/dialog';
+import { formatDate } from '../../utils/formatDate';
 
 const INITIAL_RECORD_STATE = {
   rollNumber: '',
@@ -363,7 +364,7 @@ export default function InboundExchange() {
                     </span>
                   </TableCell>
                   <TableCell className="text-xs text-gray-600 whitespace-nowrap">
-                    {item.submittedAt ? new Date(item.submittedAt).toLocaleDateString() : '—'}
+                    {formatDate(item.submittedAt)}
                   </TableCell>
                   <TableCell>
                     <span className={`px-2 py-1 rounded text-xs font-semibold whitespace-nowrap
@@ -506,7 +507,7 @@ export default function InboundExchange() {
                   </div>
                   <div className="min-w-0">
                     <span className="text-xs text-gray-500 block mb-0.5">Submitted On</span>
-                    <p className="font-medium text-gray-900">{selectedApp.submittedAt ? new Date(selectedApp.submittedAt).toLocaleDateString() : '—'}</p>
+                    <p className="font-medium text-gray-900">{formatDate(selectedApp.submittedAt)}</p>
                   </div>
                 </div>
 

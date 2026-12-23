@@ -27,7 +27,13 @@ const ALLOWED_IMAGE_MIMES = new Set([
   "image/webp",
   "image/gif",
 ]);
-const ALLOWED_DOCUMENT_MIMES = new Set(["application/pdf"]);
+const PDF_MIME = "application/pdf";
+// PowerPoint is accepted for the Downloads folder only, so other document
+// uploads (e.g. opportunities) stay PDF-only.
+const PRESENTATION_MIMES = new Set([
+  "application/vnd.ms-powerpoint",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+]);
 
 function makeStorage(allowedFolders: readonly string[]) {
   return multer.diskStorage({
@@ -66,10 +72,20 @@ export const imageUpload = multer({
 
 export const documentUpload = multer({
   storage: makeStorage(DOCUMENT_FOLDERS),
-  limits: { fileSize: 10 * 1024 * 1024 },
-  fileFilter: (_req, file, cb) => {
-    if (!ALLOWED_DOCUMENT_MIMES.has(file.mimetype)) {
-      cb(AppError.badRequest("Only PDF documents are allowed"));
+  limits: { fileSize: 50 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    const allowsPresentations = req.params.folder === "downloads";
+    const ok =
+      file.mimetype === PDF_MIME ||
+      (allowsPresentations && PRESENTATION_MIMES.has(file.mimetype));
+    if (!ok) {
+      cb(
+        AppError.badRequest(
+          allowsPresentations
+            ? "Only PDF or PowerPoint (.ppt, .pptx) documents are allowed"
+            : "Only PDF documents are allowed",
+        ),
+      );
       return;
     }
     cb(null, true);

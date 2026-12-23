@@ -73,7 +73,6 @@ const AdminLayout = () => {
           <Link to="/admin/programs" className="block px-3 py-2 rounded-md hover:bg-gray-100 font-medium">Programs</Link>
           <Link to="/admin/reports" className="block px-3 py-2 rounded-md hover:bg-gray-100 font-medium">Reports</Link>
           <Link to="/admin/team" className="block px-3 py-2 rounded-md hover:bg-gray-100 font-medium">Team</Link>
-          <Link to="/admin/testimonials" className="block px-3 py-2 rounded-md hover:bg-gray-100 font-medium">Testimonials</Link>
           <Link to="/admin/visitors" className="block px-3 py-2 rounded-md hover:bg-gray-100 font-medium">Visitors</Link>
         </nav>
         <div className="p-3 border-t shrink-0 space-y-1">
